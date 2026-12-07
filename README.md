@@ -14,14 +14,40 @@ and control back into the hands of users.
 - AI-powered tools
 - Android & immersive VR experiences
 - Local-first software
+- Quantitative trading & market-making infrastructure
 
-## 🚀 Featured Project
+## 🚀 Featured Projects
 
 ### PocketCinema
 Your phone. Your media. Your private cinema.
 
 Private Android-to-Quest media streaming.
 No cloud. No ads. No subscriptions.
+
+### Adaptive Market-Making Engine
+Institutional-grade liquidity provision for any asset.
+
+An asset-agnostic, venue-aware market-making engine that provides
+genuine two-sided liquidity for any spot pair. Tick size, lot size,
+minimum notional and risk limits are parameters, not code.
+First deployed on SINGULARRY/USDT.
+
+- **Manipulation-aware pricing:** filters dust and layered orders out
+  of its reference price, so quotes are far harder to drag around
+  and sweep.
+- **Fail-closed by design:** stale, missing or conflicting market data
+  means no quote, never a guess.
+- **Layered risk controls:** price bands, inventory balancing,
+  per-side exposure caps, a kill switch and an isolated cancel-only
+  emergency route.
+- **Full auditability:** a hash-linked decision journal with bit-exact
+  replay of every decision.
+- **Staged rollout:** paper, then read-only shadow, then capital,
+  with independent review of every change.
+- **Compliance first:** real liquidity only. No wash trading,
+  spoofing or artificial volume.
+
+Status: next-generation engine in read-only shadow validation.
 
 ---
 
