@@ -27,27 +27,42 @@ No cloud. No ads. No subscriptions.
 ### Adaptive Market-Making Engine
 Institutional-grade liquidity provision for any asset.
 
-An asset-agnostic, venue-aware market-making engine that provides
-genuine two-sided liquidity for any spot pair. Tick size, lot size,
-minimum notional and risk limits are parameters, not code.
-First deployed on SINGULARRY/USDT.
+Live, genuine two-sided liquidity on SINGULARRY/USDT, run on dedicated
+infrastructure with an independent safety layer. A next-generation
+adaptive engine is validating alongside it in read-only shadow.
+Tick size, lot size, minimum notional and risk limits are parameters,
+not code.
 
+**In production**
+- **Live market making:** a symmetric multi-level quote ladder on a
+  proven open-source engine (Hummingbot), kept inside operator-set
+  price bands.
+- **Independent safety sentinel:** watches the exchange read-only and
+  freezes quoting the moment exposure or order limits are breached.
+- **Isolated emergency route:** cancel-only, separate from the
+  quoting path.
+- **Outage alerting:** a health-gated heartbeat to an external monitor,
+  with phone alerts and a self-restoring drill, tested live.
+- **Market observer:** continuous spread, depth and book-share
+  measurement.
+
+**In shadow validation**
 - **Manipulation-aware pricing:** filters dust and layered orders out
-  of its reference price, so quotes are far harder to drag around
-  and sweep.
-- **Fail-closed by design:** stale, missing or conflicting market data
-  means no quote, never a guess.
-- **Layered risk controls:** price bands, inventory balancing,
-  per-side exposure caps, a kill switch and an isolated cancel-only
-  emergency route.
+  of its reference, cross-checked against on-chain DEX prices, so
+  quotes are far harder to drag around and sweep.
+- **Fail-closed by design:** stale, missing or conflicting data means
+  no quote, never a guess.
 - **Full auditability:** a hash-linked decision journal with bit-exact
   replay of every decision.
-- **Staged rollout:** paper, then read-only shadow, then capital,
-  with independent review of every change.
-- **Compliance first:** real liquidity only. No wash trading,
-  spoofing or artificial volume.
 
-Status: next-generation engine in read-only shadow validation.
+**How it's built**
+- **Staged rollout:** paper, then read-only shadow, then capital, with
+  independent review of every change.
+- **Compliance first:** real liquidity only. No wash trading, spoofing
+  or artificial volume.
+
+Status: live on SINGULARRY/USDT since December 2026; next-generation
+engine in read-only shadow validation.
 
 ---
 
